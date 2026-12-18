@@ -23,12 +23,20 @@ export default function FAQ({ sport }) {
                   type="button"
                   onClick={() => setOuvert(estOuvert ? -1 : i)}
                   aria-expanded={estOuvert}
+                  aria-controls={`faq-${sport}-${i}`}
                   className="flex w-full items-center justify-between gap-4 py-5 text-left"
                 >
                   <span className="text-lg font-bold">{q.question}</span>
                   <Plus size={22} className={`shrink-0 text-[var(--accent)] transition-transform ${estOuvert ? 'rotate-45' : ''}`} />
                 </button>
-                {estOuvert && <p className="pb-6 leading-relaxed text-[var(--encre)]/75">{q.reponse}</p>}
+                {/* Toutes les réponses sont dans le HTML (lisibles par Google), seules les fermées sont masquées. */}
+                <p
+                  id={`faq-${sport}-${i}`}
+                  hidden={!estOuvert}
+                  className="pb-6 leading-relaxed text-[var(--encre)]/75"
+                >
+                  {q.reponse}
+                </p>
               </div>
             );
           })}

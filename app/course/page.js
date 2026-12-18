@@ -3,6 +3,7 @@ import EnteteSport from '@/components/site/EnteteSport';
 import Methode from '@/components/site/Methode';
 import Tarifs from '@/components/site/Tarifs';
 import FAQ from '@/components/site/FAQ';
+import { service, JsonLd } from '@/lib/schema';
 
 export const metadata = {
   title: 'Coach course à pied à Bruxelles - Joachim Berrewaerts',
@@ -14,6 +15,7 @@ export const metadata = {
 export default function CoachingCourse() {
   return (
     <Page sport="course">
+      <JsonLd data={service('course')} />
       <EnteteSport sport="course" />
       <Methode sport="course" />
       <Tarifs sport="course" />

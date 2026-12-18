@@ -1,6 +1,7 @@
 import { Anton, Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import './theme.css';
+import { personne, JsonLd } from '@/lib/schema';
 
 const display = Anton({
   subsets: ['latin'],
@@ -48,7 +49,10 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="fr" className={`${display.variable} ${body.variable} ${mono.variable}`}>
-      <body className="font-body antialiased">{children}</body>
+      <body className="font-body antialiased">
+        <JsonLd data={personne} />
+        {children}
+      </body>
     </html>
   );
 }
