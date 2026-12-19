@@ -3,11 +3,20 @@ import { ArrowRight } from 'lucide-react';
 import { sports } from '@/lib/site';
 import { reservationProps } from '@/lib/reservation';
 
-function Texte({ e }) {
+// L'en-tête existe en deux exemplaires (téléphone et ordinateur), l'un caché
+// selon l'écran. Un seul doit être le titre principal (h1) de la page : celui
+// du téléphone, la version que Google utilise. Le h1 contient aussi
+// l'étiquette (« Coaching course à pied ») pour que Google sache de quoi
+// parle la page. L'affichage est identique dans les deux cas.
+function Texte({ e, principal }) {
+  const Titre = principal ? 'h1' : 'div';
   return (
     <>
-      <span className="etiquette inline-block rounded-full bg-[var(--accent)] px-3 py-1 text-white">{e.surtitre}</span>
-      <h1 className="affiche mt-5 text-6xl sm:text-8xl lg:text-7xl xl:text-8xl">{e.titre}</h1>
+      <Titre>
+        <span className="etiquette inline-block rounded-full bg-[var(--accent)] px-3 py-1 text-white">{e.surtitre}</span>
+        <span className="sr-only"> - </span>
+        <span className="affiche mt-5 block text-6xl sm:text-8xl lg:text-7xl xl:text-8xl">{e.titre}</span>
+      </Titre>
       <p className="mt-5 max-w-xl text-base text-white/85 sm:text-lg">{e.texte}</p>
       <a {...reservationProps} className="bouton-accent mt-8">
         Réserver mon appel découverte
@@ -39,7 +48,7 @@ export default function EnteteSport({ sport }) {
         <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-black/10" aria-hidden="true" />
         <div className="absolute inset-x-0 bottom-0">
           <div className="conteneur pb-10">
-            <Texte e={e} />
+            <Texte e={e} principal />
           </div>
         </div>
       </div>
