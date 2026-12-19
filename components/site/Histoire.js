@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { histoire } from '@/lib/site';
+import { LiensReseaux } from '@/components/site/Reseaux';
 
 export default function Histoire() {
   const h = histoire;
@@ -42,6 +43,14 @@ export default function Histoire() {
               </div>
             ))}
           </div>
+          {h.reseaux && (
+            <div className="mt-9">
+              <p className="etiquette text-[var(--gris)]">{h.reseaux}</p>
+              <div className="mt-3">
+                <LiensReseaux />
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
